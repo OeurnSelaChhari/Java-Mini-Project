@@ -6,9 +6,14 @@ import java.util.List;
 
 public interface StudentDao {
 
-    void create(Student student);
+    Student save(Student student);
+
     List<Student> getAll();
 
-    boolean deleteById(Long id);
 
+    Student updateById(Long id, Student student);
+
+
+    Student getById(Long id);
+    boolean removeById(Long id);
 }
