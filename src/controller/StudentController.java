@@ -7,6 +7,7 @@ import model.entities.Student;
 import model.service.StudentService;
 import view.StudentView;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class StudentController {
@@ -34,22 +35,44 @@ public class StudentController {
 
     }
 
-    Scanner scanner = new Scanner(System.in);
     public void showAll() {
         try {
-            System.out.print("Enter offset: ");
-            int offset = Integer.parseInt(scanner.nextLine());
+            int pageSize = view.askPageSize();
+            if (pageSize <= 0) pageSize = 5;
 
-            System.out.print("Enter limit: ");
-            int limit = Integer.parseInt(scanner.nextLine());
+            int page = 1;
 
-            view.displayStudentList(
-                    service.getAllStudents(offset, limit)
-            );
-        } catch (NumberFormatException e) {
-            System.out.println("Offset and Limit must be numbers!");
+            while (true) {
+                int total = service.count();
+                int totalPages = (int) Math.ceil(total / (double) pageSize);
+                if (totalPages == 0) totalPages = 1;
+
+                int offset = (page - 1) * pageSize;
+
+                List<StudentResponseDto> students = service.getAllStudents(offset, pageSize);
+                view.displayStudentList(students);
+
+                String choice = view.paginationChoice(page, totalPages, total);
+
+
+                if (choice.equals("1")) return;
+
+                if (choice.equals("2")) {
+                    if (page < totalPages) page++;
+                    else System.out.println("No more pages!");
+                } else if (choice.equals("3")) {
+                    if (page > 1) page--;
+                    else System.out.println("Already at first page!");
+                } else {
+                    System.out.println("Invalid choice!");
+                }
+            }
+        } catch (StudentException e) {
+            System.out.println(e.getMessage());
         }
     }
+
+
 
 
     public void update() {

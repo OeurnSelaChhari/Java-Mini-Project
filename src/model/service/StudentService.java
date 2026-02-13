@@ -10,7 +10,11 @@ public interface StudentService {
 
     StudentResponseDto createStudent(StudentRequestDto requestDto);
 
+    List<StudentResponseDto> getAllStudents();
+
     List<StudentResponseDto> getAllStudents(int offset, int limit);
+
+    int count();
 
     StudentResponseDto updateById(Long id, Student student);
 

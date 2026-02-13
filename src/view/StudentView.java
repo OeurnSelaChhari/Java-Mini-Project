@@ -126,4 +126,22 @@ public class StudentView {
 
         return Integer.parseInt(scanner.nextLine());
     }
+
+    public int askPageSize() {
+        System.out.print("Enter page size: ");
+        return Integer.parseInt(scanner.nextLine());
+    }
+
+    public String paginationChoice(int page, int totalPages, int totalStudents) {
+        System.out.println("""
+                1. Next page
+                2. Previous page
+                3. Back to menu
+                """);
+        System.out.printf("Page %d/%d | Total: %d students%n", page, totalPages, totalStudents);
+        System.out.print("Choose: ");
+        return scanner.nextLine().trim().toLowerCase();
+    }
+
+
 }

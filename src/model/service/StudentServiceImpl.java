@@ -34,13 +34,24 @@ public class StudentServiceImpl implements StudentService{
     }
 
     @Override
-    public List<StudentResponseDto> getAllStudents(int offset, int limit) {
+    public List<StudentResponseDto> getAllStudents() {
         return dao.getAll().stream()
-                .skip(offset)
-                .limit(limit)
                 .map(mapper::toStudentResponse)
                 .toList();
     }
+
+    @Override
+    public List<StudentResponseDto> getAllStudents(int offset, int limit) {
+        return dao.getAll(offset, limit).stream()
+                .map(mapper::toStudentResponse)
+                .toList();
+    }
+
+    @Override
+    public int count() {
+        return dao.getAll().size();
+    }
+
 
     @Override
     public StudentResponseDto updateById(Long id, Student student) {

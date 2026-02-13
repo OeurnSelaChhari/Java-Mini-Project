@@ -26,6 +26,20 @@ public class StudentDaoImpl implements StudentDao{
     }
 
     @Override
+    public List<Student> getAll(int offset, int limit) {
+        List<Student> list = studentDb.getStudentList();
+
+        if (list.isEmpty()) return List.of();
+        if (offset < 0) offset = 0;
+        if (limit <= 0) limit = 5;
+
+        int start = Math.min(offset, list.size());
+        int end = Math.min(offset + limit, list.size());
+
+        return list.subList(start, end);
+    }
+
+    @Override
     public Student updateById(Long id, Student student) {
         for (Student s : studentDb.getStudentList()){
             if(s.getId().equals(id)) {

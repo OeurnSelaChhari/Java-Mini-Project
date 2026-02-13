@@ -11,6 +11,8 @@ public interface StudentDao {
     List<Student> getAll();
 
 
+    List<Student> getAll(int offset, int limit);
+
     Student updateById(Long id, Student student);
 
 
